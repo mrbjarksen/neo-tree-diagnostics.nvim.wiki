@@ -1,46 +1,5 @@
 This page documents the built-in components and renderers and showcases various configurations thereof.
 
-## Built-in components
-
-The following is a list of built-in components along with their accepted configuration options.
-All components accept `highlight`.
-
-### diagnostic_count
-
-This component shows the number of diagnostics in the given file. Note that this only works with file items, as diagnostic counts are not internally bubbled up to directories.
-
-Accepted options are:
-- **severity** (default: `nil`): If `nil`, counts all diagnostics (regardless of severity) and shows no icon. If set to one of `"Error"`, `"Warn"`, `"Info"` or `"Hint"`, the count will only include diagnostics of the appropriate severity and will show an appropriate icon.
-- **show_when_none** (default: `false`): Whether to show the component even if the count is zero.
-- **icon_padding** (default: `1`): The amount of spaces to put between the icon (if it is shown) and the count. Note that if your icon takes up two columns, the visible space between them is one less than the value suggests.
-- **left_padding** and **right_padding** (default: `1`): The amount of spaces to put to the left/right of the component text.
-
-If severity is `nil`, the default highlight group is `TabLineSel`. Otherwise, an appropriate highlight group matching the severity is found.
-
-### grouped_path
-
-If `group_dirs_and_files` is true, this component shows the grouped path of the file. The default highlight is `NeoTreeDirectoryName`.
-
-### icon
-
-Unchanged for files and directories. For diagnostic items, finds the appropriate icon and highlight group matching the severity.
-
-### name
-
-Unchanged for files and directories, except that the root directory has `DIAGNOSTICS in` prepended. For diagnostic items, the text is the diagnostic message and the default highlight is `NeoTreeFileNameOpened`.
-
-### source
-
-Shows the source of the diagnostic (if it exists). The default highlight group is `Comment`.
-
-### code
-
-Shows the code of the diagnostic (if it exists) in parentheses. The default highlight group is `Comment`.
-
-### position
-
-Shows the position of the diagnostic in the format `[<lnum>, <col>]`. The default highlight group in `LineNr`.
-
 ## Default renderers
 
 The default renderers attempt to mimic [trouble.nvim](https://github.com/folke/trouble.nvim)'s defaults.
@@ -123,3 +82,109 @@ diagnostics = {
   },
 },
 ```
+
+## Built-in components
+
+The following is a list of built-in components along with their accepted configuration options.
+All components accept `highlight`.
+
+### diagnostic_count
+
+This component shows the number of diagnostics in the given file. Note that this only works with file items, as diagnostic counts are not internally bubbled up to directories.
+
+Accepted options are:
+- **severity** (default: `nil`): If `nil`, counts all diagnostics (regardless of severity) and shows no icon. If set to one of `"Error"`, `"Warn"`, `"Info"` or `"Hint"`, the count will only include diagnostics of the appropriate severity and will show an appropriate icon.
+- **show_when_none** (default: `false`): Whether to show the component even if the count is zero.
+- **icon_padding** (default: `1`): The amount of spaces to put between the icon (if it is shown) and the count. Note that if your icon takes up two columns, the visible space between them is one less than the value suggests.
+- **left_padding** and **right_padding** (default: `1`): The amount of spaces to add to the left/right of the component text.
+
+If severity is `nil`, the default highlight group is `TabLineSel`. Otherwise, an appropriate highlight group matching the severity is found.
+
+### grouped_path
+
+If `group_dirs_and_files` is true, this component shows the grouped path of the file. The default highlight is `NeoTreeDirectoryName`.
+
+### icon
+
+Unchanged for files and directories. For diagnostic items, finds the appropriate icon and highlight group matching the severity.
+
+Accepted options are:
+- **left_padding** (default `0`): The amount of spaces to add to the left of the icon.
+- **right_padding** (default: `2`): The amount of spaces to add to the right of the icon. Note that if your icon takes up two columns, the visible space between them is one less than the value suggests.
+
+### name
+
+Unchanged for files and directories, except that the root directory has `DIAGNOSTICS in` prepended. For diagnostic items, refer to [message](#message).
+
+### position
+
+Shows the starting position of the diagnostic.
+
+Accepted options are:
+- **left** (default: `"["`): What to place to the left of the text. Can be a string, in which case the highlight group is inherited, or it can be a table with the keys `text` and `highlight`. Set to `""` or `{}` to disable.
+- **middle** (default: `", "`): What to place between the line number and the column number. Behaves like **left**.
+- **right** (default: `"]"`): What to place to the left of the text. Behaves like **left**.
+
+The default highlight group is `LineNr`.
+
+### bufnr
+
+Shows the buffer number where the diagnostic is located.
+
+Accepted options are:
+- **left** (default: `"#"`): See [position](#position).
+- **right** (default: `""`): See [position](#position).
+
+The default highlight group is `NeoTreeBufferNumber`.
+
+### lnum, end_lnum, col and end_col
+
+These components show the line and column numbers at the start or end positions of the diagnostic.
+
+Accepted options are:
+- **left** (default: `""`): See [position](#position).
+- **right** (default: `""`): See [position](#position).
+- **min_width** (default: `0`): The minimum width of the component text (ignoring **left** and **right**). Will pad the text with spaces to the left.
+
+The default highlight group is `LineNr`.
+
+### message
+
+Shows the diagnostic message.
+
+Accepted options are:
+- **left** (default: `""`): See [position](#position).
+- **right** (default: `" "`): See [position](#position).
+
+The default highlight group is `NeoTreeNormal`.
+
+### severity
+
+Shows the severity number of the diagnostic (if it exists).
+
+Accepted options are:
+- **left** (default: `""`): See [position](#position).
+- **right** (default: `""`): See [position](#position).
+
+The default highlight group is `NeoTreeMessage`.
+
+### source
+
+Shows the source of the diagnostic (if it exists).
+
+Accepted options are:
+- **left** (default: `""`): See [position](#position).
+- **right** (default: `" "`): See [position](#position).
+
+The default highlight group is `Comment`.
+
+### code
+
+Shows the code of the diagnostic (if it exists). 
+
+Accepted options are:
+- **left** (default: `"("`): See [position](#position).
+- **right** (default: `") "`): See [position](#position).
+
+The default highlight group is `Comment`.
+
