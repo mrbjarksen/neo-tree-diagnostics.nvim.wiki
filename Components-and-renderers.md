@@ -39,7 +39,7 @@ Here are some customized components and renderers.
 
 ---
 
-By @cseickel:
+By [@cseickel](https://github.com/cseickel):
 
 ![image](https://user-images.githubusercontent.com/5160605/180653922-c152e05a-c727-40dd-b63d-f27e2aa675e0.png)
 
@@ -81,6 +81,17 @@ diagnostics = {
     },
   },
 },
+```
+
+Note that as of [#5](https://github.com/mrbjarksen/neo-tree-diagnostics.nvim/pull/5), the diagnostic renderer can also be defined as follows:
+
+```lua
+diagnostic = {
+  { "indent" },
+  { "icon" },
+  { "lnum", min_width = 4, right = { text = "▕ ", highlight = "NeoTreeDimText" } },
+  { "message" },
+}
 ```
 
 ## Built-in components
