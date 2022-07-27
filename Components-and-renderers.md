@@ -109,11 +109,11 @@ Accepted options are:
 - **icon_padding** (default: `1`): The amount of spaces to put between the icon (if it is shown) and the count. Note that if your icon takes up two columns, the visible space between them is one less than the value suggests.
 - **left_padding** and **right_padding** (default: `1`): The amount of spaces to add to the left/right of the component text.
 
-If severity is `nil`, the default highlight group is `TabLineSel`. Otherwise, an appropriate highlight group matching the severity is found.
+If severity is `nil`, the default highlight group is `NeoTreeDiagTotalCount`. Otherwise, an appropriate highlight group matching the severity is found.
 
 ### grouped_path
 
-If `group_dirs_and_files` is true, this component shows the grouped path of the file. The default highlight is `NeoTreeDirectoryName`.
+If `group_dirs_and_files` is true, this component shows the grouped path of the file. The default highlight is `NeoTreeDiagGroupedPath`.
 
 ### icon
 
@@ -136,7 +136,7 @@ Accepted options are:
 - **middle** (default: `", "`): What to place between the line number and the column number. Behaves like **left**.
 - **right** (default: `"]"`): What to place to the left of the text. Behaves like **left**.
 
-The default highlight group is `LineNr`.
+The default highlight group is `NeoTreeDiagPosition`.
 
 ### bufnr
 
@@ -157,7 +157,7 @@ Accepted options are:
 - **right** (default: `""`): See [position](#position).
 - **min_width** (default: `0`): The minimum width of the component text (ignoring **left** and **right**). Will pad the text with spaces to the left.
 
-The default highlight group is `LineNr`.
+The default highlight group is `NeoTreeDiagPosition`.
 
 ### message
 
@@ -167,7 +167,7 @@ Accepted options are:
 - **left** (default: `""`): See [position](#position).
 - **right** (default: `" "`): See [position](#position).
 
-The default highlight group is `NeoTreeNormal`.
+The default highlight group is `NeoTreeDiagMessage`.
 
 ### severity
 
@@ -177,7 +177,7 @@ Accepted options are:
 - **left** (default: `""`): See [position](#position).
 - **right** (default: `""`): See [position](#position).
 
-The default highlight group is `NeoTreeMessage`.
+The default highlight group is `NeoTreeDiagSeverityNumber`.
 
 ### source
 
@@ -187,7 +187,7 @@ Accepted options are:
 - **left** (default: `""`): See [position](#position).
 - **right** (default: `" "`): See [position](#position).
 
-The default highlight group is `Comment`.
+The default highlight group is `NeoTreeDiagSource`.
 
 ### code
 
@@ -197,5 +197,5 @@ Accepted options are:
 - **left** (default: `"("`): See [position](#position).
 - **right** (default: `") "`): See [position](#position).
 
-The default highlight group is `Comment`.
+The default highlight group is `NeoTreeDiagCode`.
 
