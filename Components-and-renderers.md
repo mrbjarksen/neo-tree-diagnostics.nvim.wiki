@@ -94,6 +94,19 @@ diagnostic = {
 }
 ```
 
+And as of [#7](https://github.com/mrbjarksen/neo-tree-diagnostics.nvim/pull/7), the file renderer can be defined as below:
+
+```lua
+file = {
+  { "indent" },
+  { "icon" },
+  { "grouped_path" },
+  { "name" },
+  { "split_diagnostic_counts", highlight = "NeoTreeDimText" },
+  { "clipboard" },
+}
+```
+
 ## Built-in components
 
 The following is a list of built-in components along with their accepted configuration options.
@@ -104,12 +117,22 @@ All components accept `highlight`.
 This component shows the number of diagnostics in the given file. Note that this only works with file items, as diagnostic counts are not internally bubbled up to directories.
 
 Accepted options are:
-- **severity** (default: `nil`): If `nil`, counts all diagnostics (regardless of severity) and shows no icon. If set to one of `"Error"`, `"Warn"`, `"Info"` or `"Hint"`, the count will only include diagnostics of the appropriate severity and will show an appropriate icon.
+- **severity** (default: `"all"`): If `"all"`, counts all diagnostics (regardless of severity) and shows no icon. If set to one of `"Error"`, `"Warn"`, `"Info"` or `"Hint"`, the count will only include diagnostics of the appropriate severity and will show an appropriate icon.
 - **show_when_none** (default: `false`): Whether to show the component even if the count is zero.
 - **icon_padding** (default: `1`): The amount of spaces to put between the icon (if it is shown) and the count. Note that if your icon takes up two columns, the visible space between them is one less than the value suggests.
 - **left_padding** and **right_padding** (default: `1`): The amount of spaces to add to the left/right of the component text.
 
-If severity is `nil`, the default highlight group is `NeoTreeDiagTotalCount`. Otherwise, an appropriate highlight group matching the severity is found.
+If severity is `"all"`, the default highlight group is `NeoTreeDiagTotalCount`. Otherwise, an appropriate highlight group matching the severity is found.
+
+### split_diagnostic_counts
+
+This component groups together multiple [diagnostic_count](#diagnostic_count) components.
+
+Accepted options are:
+- **severities** (default: `{ "Error", "Warn", "Info", "Hint" }): The severities to show, in order.
+- **between** (default: `" "`): What to place in between the severity components. Can be a string or a table with the keys `text` and `highlight`.
+- **left_padding** and **right_padding** (default: `0`): The amount of spaces to add to the left/right of the whole component. Note that this does not affect the individual diagnostic_count components.
+- **show_when_none** and **icon_padding**: See [diagnostic_count](#diagnostic_count).
 
 ### grouped_path
 
