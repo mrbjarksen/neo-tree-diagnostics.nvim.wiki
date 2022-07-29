@@ -4,7 +4,7 @@ This page documents the built-in components and renderers and showcases various 
 
 The default renderers attempt to mimic [trouble.nvim](https://github.com/folke/trouble.nvim)'s defaults.
 
-![default-renderers](https://user-images.githubusercontent.com/62466569/180657847-507c9915-146b-435e-8840-29e7e468fa0f.png)
+![default-renderers](https://user-images.githubusercontent.com/62466569/181667632-d6725253-445e-4517-a7c5-b9ebcab4fa87.png)
 
 ```lua
 diagnostics = {
