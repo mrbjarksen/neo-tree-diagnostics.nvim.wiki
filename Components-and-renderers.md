@@ -118,6 +118,7 @@ Accepted options are:
 - **show_when_none** (default: `false`): Whether to show the component even if the count is zero.
 - **icon_padding** (default: `1`): The amount of spaces to put between the icon (if it is shown) and the count. Note that if your icon takes up two columns, the visible space between them is one less than the value suggests.
 - **left_padding** and **right_padding** (default: `1`): The amount of spaces to add to the left/right of the component text.
+- **symbols** and **highlights**: see `:h neo-tree-diagnostics`.
 
 If severity is `"all"`, the default highlight group is `NeoTreeDiagTotalCount`. Otherwise, an appropriate highlight group matching the severity is found.
 
@@ -130,6 +131,7 @@ Accepted options are:
 - **between** (default: `" "`): What to place in between the severity components. Can be a string or a table with the keys `text` and `highlight`.
 - **left_padding** and **right_padding** (default: `0`): The amount of spaces to add to the left/right of the whole component. Note that this does not affect the individual diagnostic_count components.
 - **show_when_none** and **icon_padding**: See [diagnostic_count](#diagnostic_count).
+- **symbols** and **highlights**: see `:h neo-tree-diagnostics`.
 
 ### grouped_path
 
@@ -142,6 +144,7 @@ Unchanged for files and directories. For diagnostic items, finds the appropriate
 Accepted options are:
 - **left_padding** (default `0`): The amount of spaces to add to the left of the icon.
 - **right_padding** (default: `2`): The amount of spaces to add to the right of the icon. Note that if your icon takes up two columns, the visible space between them is one less than the value suggests.
+- **symbols** and **highlights**: see `:h neo-tree-diagnostics`.
 
 ### name
 
