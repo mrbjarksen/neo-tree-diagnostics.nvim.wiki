@@ -126,7 +126,7 @@ If severity is `"all"`, the default highlight group is `NeoTreeDiagTotalCount`. 
 This component groups together multiple [diagnostic_count](#diagnostic_count) components.
 
 Accepted options are:
-- **severities** (default: `{ "Error", "Warn", "Info", "Hint" }): The severities to show, in order.
+- **severities** (default: `{ "Error", "Warn", "Info", "Hint" }`): The severities to show, in order.
 - **between** (default: `" "`): What to place in between the severity components. Can be a string or a table with the keys `text` and `highlight`.
 - **left_padding** and **right_padding** (default: `0`): The amount of spaces to add to the left/right of the whole component. Note that this does not affect the individual diagnostic_count components.
 - **show_when_none** and **icon_padding**: See [diagnostic_count](#diagnostic_count).
