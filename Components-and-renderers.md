@@ -137,6 +137,9 @@ Accepted options are:
 
 If `group_dirs_and_files` is true, this component shows the grouped path of the file. The default highlight is `NeoTreeDiagGroupedPath`.
 
+Accepted options are:
+- **no_next_padding** (default: `true`): If true, prevents neo-tree from adding padding to the right of the component text.
+
 ### icon
 
 Unchanged for files and directories. For diagnostic items, finds the appropriate icon and highlight group matching the severity.
